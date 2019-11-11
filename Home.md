@@ -8,7 +8,7 @@
 `php artisan session:table`
 И правим конфиг с сессиями 
 
-Добавляем в filesystems новый диск
+4. Добавляем в filesystems новый диск
 `        'uploads' => [`
             `'driver' => 'local',`
             `'root' => public_path().'/uploads',`
@@ -18,28 +18,28 @@
 5. Инсталим бэкенд.
 `composer require vkiranananda/backend`
 
-Далее заходим в каталог vendor/vkiranananda/backend/install и копируем каталог backend в корень проекта, migrations в миграции. Смотрим если какие то модули не нужны то не копируем к ним миграции, каталог public так же в корень проекта.
+6. Далее заходим в каталог vendor/vkiranananda/backend/install и копируем каталог backend в корень проекта, migrations в миграции. Смотрим если какие то модули не нужны то не копируем к ним миграции, каталог public так же в корень проекта.
 
-Для того что бы работал редактор в записях нужно получить tinymce, например так:
+7. Для того что бы работал редактор в записях нужно получить tinymce, например так:
 `npm install tinymce   tinymce-i18n`
 И скопировать их в public/backend/tinymce, локализацию в каталог public/backend/tinymce/langs
 Версия на которой тестировалось tinymce-5.1.1
 
-В файле backend/routes.php можно временно отключить 'middleware' => ['auth.basic'] . После того как добавите первого пользователя нужно включить  авторизацию обратно. 
+8. В файле backend/routes.php можно временно отключить 'middleware' => ['auth.basic'] . После того как добавите первого пользователя нужно включить  авторизацию обратно. 
 
-Добавляем  в файл с маршрутами routes/web.php строку  
+9. Добавляем  в файл с маршрутами routes/web.php строку  
 Backend::installRoutes('Backend');
 
-Добавляем  в  файл composer.json в секцию autoload -> psr-4 новое пространство имен
+10. Добавляем  в  файл composer.json в секцию autoload -> psr-4 новое пространство имен
 `"Backend\\": "backend/"`
 
-Инсталим миграции
+11. Инсталим миграции
 `php artisan migrate`
 
 Добавляем алиас 
 `'Categories' => Backend\Category\Facades\CategoriesFacade::class,`
 
-————————————————Сборка админки———————————————
+### Сборка админки
 
 В файл webpack.mix.js добавляем код
 
