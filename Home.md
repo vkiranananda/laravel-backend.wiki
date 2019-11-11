@@ -8,7 +8,7 @@
 `php artisan session:table`
 И правим конфиг с сессиями 
 
-4. Добавляем в filesystems новый диск
+Добавляем в filesystems новый диск
 `        'uploads' => [`
             `'driver' => 'local',`
             `'root' => public_path().'/uploads',`
