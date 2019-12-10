@@ -7,7 +7,7 @@
 getByField($post, $field, $first = false)
 ```
 
-**Получаем данные по id. **
+**Получаем данные по id.**
 
 Можно указать как массив так и единичный элемент, параметр first означает то же самое, что и для предыдущей функции.
 
@@ -67,7 +67,7 @@ loadByList($list, $field, $first = true)
 
 Указывается массив ID-шников файлов.
 ```
-loadByArray($data)
+loadByArray($array)
 ```
 
 **Получаем данные из записи по названию поля**
@@ -96,7 +96,7 @@ genFileLink($file, $size = [])
 getOrigUrl($file)
 ```
 
-**Делаем выборку для функций loadBy*.**
+**Делаем выборку для функций loadBy\*.**
 
 Обычно это функция вызывается автоматически. Если вы делаете запросы...
 ```
@@ -110,4 +110,23 @@ deleteFiles($files)
 
 ### Примеры
 
+Получаем первую картинку из галереи 'gallery', создаем для нее 2 миниатюрки и выводим на экран готовый тэг img.
+```
+{!!UploadedFiles::getByField($item, 'gallery', true)->size([1140, 'auto'])->size([400, 'auto'])->size([800, 'auto'])->htmlImg()!!}
+```
 
+То же самое, что предыдущее но оборачиваем этот тэг ссылкой с параметрами для fancybox.
+```
+{!!UploadedFiles::getByField($item, 'gallery', true)->size([720, 'auto'])->size([450, 'auto'])->htmlImg(true, [], ['class' => 'fancybox', 'data-fancybox' => 'some_offers'])!!}
+```
+
+Получаем и выводим галерею находящуюся в массиве ['clients']['gallery'] . 
+```
+@foreach(UploadedFiles::getByField($page, 'clients.gallery')
+     ->size([290, 'auto'])
+     ->htmlImg(true, [], ['class' => 'fancybox', 'data-fancybox' => 'clients']) as $img) 
+	<div class="col-md-3 col-sm-6 client text-center">
+	      {!! $img !!}
+	</div>
+@endforeach
+```
