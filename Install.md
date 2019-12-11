@@ -2,10 +2,7 @@
 
 ## Установка
 
-1. Включаем кэширование, для кэша в базе данных запускаем команду `php artisan cache:table`
-2. Создаем доступ к бд.
-3. Если нужно писать сессии в бд то `php artisan session:table`, и правим конфиг с сессиями 
-4. Добавляем в filesystems новый диск
+1. Добавляем в filesystems новый диск
 ```
 'uploads' => [
             'driver' => 'local',
@@ -13,14 +10,12 @@
             'visibility' => 'public',
         ],
 ```
-5. Инсталим бэкенд `composer require vkiranananda/backend`
-6. Заходим в каталог `vendor/vkiranananda/backend/install`, копируем каталог `backend` в корень проекта, `migrations` в миграции. Смотрим если какие то модули не нужны то не копируем к ним миграции, каталог `public` так же в корень проекта.
-7. Для того что бы работал редактор в записях нужно получить tinymce, например так: `npm install tinymce   tinymce-i18n` и скопировать их в `public/backend/tinymce`, локализацию в каталог `public/backend/tinymce/langs`. Версия на которой тестировалось tinymce-5.1.1
-8. В файле `backend/routes.php` можно временно отключить `'middleware' => ['auth.basic']` . После того как добавите первого пользователя нужно включить  авторизацию обратно. 
-9. Добавляем в файл с маршрутами `routes/web.php` строку `Backend::installRoutes('Backend');`
-10. Добавляем  в  файл `composer.json` в секцию `autoload -> psr-4` новое пространство имен `"Backend\\": "backend/"`
-11. Инсталим миграции `php artisan migrate`
-12. Добавляем алиас `'Categories' => Backend\Category\Facades\CategoriesFacade::class,`
+2. Инсталим бэкенд `composer require vkiranananda/backend`
+3. Заходим в каталог `vendor/vkiranananda/backend/install`, копируем каталог `backend` в корень проекта, `migrations` в миграции. Смотрим если какие то модули не нужны то не копируем к ним миграции, каталог `public` так же в корень проекта.
+4. В файле `backend/routes.php` можно временно отключить `'middleware' => ['auth.basic']` . После того как добавите первого пользователя нужно включить  авторизацию обратно. 
+5. Добавляем в файл с маршрутами `routes/web.php` строку `Backend::installRoutes('Backend');`
+6. Добавляем  в  файл `composer.json` в секцию `autoload -> psr-4` новое пространство имен `"Backend\\": "backend/"`
+7. Инсталим миграции `php artisan migrate`
 
 ### Сборка админки
 
@@ -40,7 +35,10 @@ mix.sass('vendor/vkiranananda/backend/resources/sass/backend.scss', 'public/back
 
 Устанавливаем зависимости.
 
-`yarn add jquery popper.js bootstrap vue-trumbowyg lodash.clonedeep lodash.size vue vuex vue-multiselect vue-the-mask vue2-datepicker vuedraggable fecha`
+`yarn add jquery popper.js bootstrap vue-trumbowyg lodash.clonedeep lodash.size vue vuex vue-multiselect vue-the-mask vue2-datepicker vuedraggable fecha @primer/octicons`
+
+### Расширенный редактор TinyMCE
+Для того что бы работал редактор в записях нужно становить tinymce, например так: `npm install tinymce   tinymce-i18n` и скопировать их в `public/backend/tinymce`, локализацию в каталог `public/backend/tinymce/langs`. Версия на которой тестировалось tinymce-5.1.1
 
 
 Остальное после :).
