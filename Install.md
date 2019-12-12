@@ -2,7 +2,9 @@
 
 ## Установка
 
-1. Добавляем в filesystems новый диск
+1. Инсталим бэкенд `composer require vkiranananda/backend`
+2. Для установки модулей и миграций наберите `php artisan backend:install`
+3. Добавляем в filesystems новый диск, он необходим для загрузки файлов, если вам это нужно
 ```
 'uploads' => [
             'driver' => 'local',
@@ -10,12 +12,7 @@
             'visibility' => 'public',
         ],
 ```
-2. Инсталим бэкенд `composer require vkiranananda/backend`
-3. Заходим в каталог `vendor/vkiranananda/backend/install`, копируем каталог `backend` в корень проекта, `migrations` в миграции. Смотрим если какие то модули не нужны то не копируем к ним миграции, каталог `public` так же в корень проекта.
 4. В файле `backend/routes.php` можно временно отключить `'middleware' => ['auth.basic']` . После того как добавите первого пользователя нужно включить  авторизацию обратно. 
-5. Добавляем в файл с маршрутами `routes/web.php` строку `Backend::installRoutes('Backend');`
-6. Добавляем  в  файл `composer.json` в секцию `autoload -> psr-4` новое пространство имен `"Backend\\": "backend/"`
-7. Инсталим миграции `php artisan migrate`
 
 ### Сборка админки
 
