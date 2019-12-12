@@ -19,10 +19,6 @@
 В файл webpack.mix.js добавляем код
 
 ```
-mix.webpackConfig({
-    devtool: "nosources-source-map"
-});
-
 mix.js('vendor/vkiranananda/backend/resources/js/backend.js', 'public/backend/js/admin.js').version();
 
 mix.sass('vendor/vkiranananda/backend/resources/sass/backend.scss', 'public/backend/css/backend.css').options({
