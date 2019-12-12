@@ -28,7 +28,9 @@ mix.sass('vendor/vkiranananda/backend/resources/sass/backend.scss', 'public/back
 
 Устанавливаем зависимости.
 
-`yarn add jquery popper.js bootstrap vue-trumbowyg lodash.clonedeep lodash.size vue vuex vue-multiselect vue-the-mask vue2-datepicker vuedraggable fecha @primer/octicons octicons`
+`npm install jquery popper.js bootstrap vue-trumbowyg lodash.clonedeep lodash.size vue vuex vue-multiselect vue-the-mask vue2-datepicker vuedraggable fecha @primer/octicons octicons`
+
+`npm run watch`
 
 ### Расширенный редактор TinyMCE
 Для того что бы работал редактор в записях нужно становить tinymce, например так: `npm install tinymce   tinymce-i18n` и скопировать их в `public/backend/tinymce`, локализацию в каталог `public/backend/tinymce/langs`. Версия на которой тестировалось tinymce-5.1.1
