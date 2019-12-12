@@ -28,7 +28,7 @@ mix.sass('vendor/vkiranananda/backend/resources/sass/backend.scss', 'public/back
 
 Устанавливаем зависимости.
 
-`npm install jquery popper.js bootstrap vue-trumbowyg lodash.clonedeep lodash.size vue vuex vue-multiselect vue-the-mask vue2-datepicker vuedraggable fecha @primer/octicons octicons`
+`npm install jquery popper.js bootstrap trumbowyg vue-trumbowyg lodash.clonedeep lodash.size vue vuex vue-multiselect vue-the-mask vue2-datepicker vuedraggable fecha @primer/octicons octicons`
 
 `npm run watch`
 
