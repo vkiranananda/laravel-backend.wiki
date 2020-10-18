@@ -20,7 +20,7 @@
 
 **field-save** Куда сохраняем, если не указано, то корневую ячейку в таблице, если `array` то в массив в специальной ячейке (удобно для хранения данных не участвующих в where).
 
-**row** сколько полей уместить в строку half - 2, third - 3. По умолчанию 1.
+**col-classes** Классы бутстрап или свои отвечающие за размерность поля, по умолчанию col-12 .
 
 **protected** Дополнительно защищает поле от случайных изменений
 
@@ -252,25 +252,25 @@
 					        	'name' => 'title',
 					            'type' => 'text', 
 					            'label' => 'Заголовок',
-					            'row' => 'half',
+					            'col-classes' => 'col-6',
 					        ],
 				  	        'desc' => [
 					        	'name' => 'desc',
 					            'type' => 'text', 
 					            'label' => 'Описание',
-					            'row' => 'half',
+					            'col-classes' => 'col-6',
 					        ],
 				  	        'url' => [
 					        	'name' => 'url',
 					            'type' => 'text', 
 					            'label' => 'URL',
-					            'row' => 'half',
+					            'col-classes' => 'col-6',
 					        ],
 					        'gallery' => [
 					        	'name' => 'gallery',
 					            'type' => 'gallery',
 					            'label' => 'Слайд',
-					            'row' => 'half',
+					            'col-classes' => 'col-6',
 					            'max-files' => 1, 
 					        ],
 			            ],	
@@ -319,7 +319,7 @@
 			         		[ 'value' => 'left', 'label' => 'Картинка слева' ],
 			         		[ 'value' => 'right', 'label' => 'Картинка справа' ],
 		        		],
-		        		'row' => 'half'
+		        		'col-classes' => 'col-6'
 		    		],
 		  	        'big_title' => [
 			        	'name' => 'big_title',
@@ -328,14 +328,14 @@
 		    			'show' => [ 
 			            	[ 'type' => '==', 'field' => 'type', 'value' => 'big_title' ],
 			            ],
-			            'row' => 'half'
+			            'col-classes' => 'col-6'
 			        ],
 			        'gallery' => [
 			        	'name' => 'gallery',
 			            'type' => 'gallery',
 			            'label' => 'Картинка',
 			            'max-files' => 1, 
-			            'row' => 'half',
+			            'col-classes' => 'col-6',
 		    			'show' => [ 
 			            	[ 'type' => '!=', 'field' => 'type', 'value' => 'big_title' ],
 			            ],
