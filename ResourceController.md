@@ -2,16 +2,39 @@
 
 
 ### Переменные 
-**Основной конфиг**  по умолчанию config
+**Основной конфиг**  по умолчанию ModuleName::config
 ```
 protected $configPath = false;
 ```
 
-**Конфиг полей** по умолчанию fields
+**Конфиг полей** по умолчанию ModuleName::fields
 ```
 protected $fieldsPath = false;
 ```
 
+ModuleName - Каталог модуля далее после :: название конфига.
+
+### Функции агрегации
+
+Функции вызываются каждый раз когда происходит вызов ниже приведенных событий
+
+Возможные значение $type - create, store, edit, update, index, sortable
+
+Вызывается в начале, сразу же после получения моделей.
+```
+    protected function resourceCombine($type)
+```
+
+Тоже но после сохранения записи. Удобно кэши чистить и прочее..
+```
+    protected function resourceCombineAfter($type)
+```
+
+Вызывается перед сохранением данных. Что бы была возможность поменять, что то в модели, после всех обработок. 
+Возможные значения - store, update
+```
+    protected function preSaveData($type)
+```
 
 ### Функции списка
 
