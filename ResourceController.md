@@ -66,3 +66,18 @@ protected function indexMenuCreateButton($urlPostfix)
 ```
 protected function listSortableButton($urlPostfix)
 ```
+
+**Добавить ссылку в списке записей.**
+```
+protected function indexLinks($post, $urlPostfix) {
+    $res = parent::indexLinks($post, $urlPostfix);
+
+    $res['user-role'] = action('\Backend\User\Controllers\RoleController@edit', $post['user_role_id']);
+
+    return $res;
+}
+```
+Теперь эту ссылку можно использовать в конфиге `fields['list']`  как 
+```
+['name' => 'user_role_id', 'link' => 'user-role']
+```
