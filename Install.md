@@ -10,7 +10,7 @@
 ```
 cd vendor/vkiranananda/
 rm -rf backend 
-git clone https://github.com/vkiranananda/laravel-backend.git -b current backend
+git clone https://github.com/vkiranananda/laravel-backend.git -b current-vue3 backend
 ```
 
 ### Расширенный редактор TinyMCE
